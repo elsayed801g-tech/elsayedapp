@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#080a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="نظام السيد">
+    <link rel="manifest" href="data:application/json,{}">
+    <title>⚡ نظام السيد | سيادة النفس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080a0f;
+            --bg2: #0f1219;
+            --bg3: #161b26;
+            --card: #12161e;
+            --card2: #1a2030;
+            --gold: #f0c040;
+            --gold2: #c99820;
+            --gold-glow: rgba(240, 192, 64, 0.15);
+            --blue: #4f8ef7;
+            --green: #2ecc87;
+            --red: #e05555;
+            --orange: #ff8c42;
+            --purple: #a78bfa;
+            --text: #eef0f8;
+            --text2: #6b7590;
+            --border: #1e2535;
+            --radius: 20px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            max-width: 430px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            height: 100dvh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .scroll-area {
+            height: calc(100dvh - 60px - 56px);
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 16px 16px 20px;
+            scroll-behavior: smooth;
+        }
+        .scroll-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(180deg, #0c1018 0%, #080a0f 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 16px 0;
+            position: relative;
+            z-index: 10;
+        }
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--gold2), var(--gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 0 16px var(--gold-glow);
+        }
+        .brand-name {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text);
+            letter-spacing: 0.3px;
+        }
+        .brand-name span {
+            color: var(--gold);
+        }
+        .header-date {
+            font-size: 11px;
+            color: var(--text2);
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .nav {
+            display: flex;
+            gap: 2px;
+        }
+        .nav-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 8px 4px;
+            color: var(--text2);
+            font-family: 'Cairo', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.2s;
+        }
+        .nav-btn .ni {
+            font-size: 17px;
+        }
+        .nav-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+            animation: up 0.25s ease;
+        }
+        @keyframes up {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sh {
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 14px;
+        }
+
+        /* ANTI-LAZY */
+        .anti-lazy-banner {
+            background: linear-gradient(135deg, #1a1005, #201508);
+            border: 1px solid #3d2e10;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .alb-icon {
+            font-size: 26px;
+            flex-shrink: 0;
+        }
+        .alb-text {
+            flex: 1;
+        }
+        .alb-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--gold);
+        }
+        .alb-sub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        /* PRAYER */
+        .prayer-hero {
+            text-align: center;
+            padding: 4px 0 8px;
+        }
+        .prayer-hero-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 4px;
+        }
+        .prayer-hero-time {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+        }
+        .prayer-hero-cd {
+            font-size: 13px;
+            color: var(--gold);
+            margin-top: 6px;
+            font-weight: 700;
+        }
+        .pbar {
+            background: var(--bg3);
+            border-radius: 6px;
+            height: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .pbar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold2), var(--gold));
+            border-radius: 6px;
+            transition: width 1s linear;
+        }
+        .prayers-row {
+            display: flex;
+            gap: 4px;
+            margin-top: 14px;
+        }
+        .pr-item {
+            flex: 1;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 7px 3px;
+            text-align: center;
+        }
+        .pr-item.now {
+            background: linear-gradient(135deg, #1f1808, #251e08);
+            border-color: var(--gold2);
+        }
+        .pr-item.past {
+            opacity: 0.35;
+        }
+        .pr-name {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 3px;
+        }
+        .pr-item.now .pr-name {
+            color: var(--gold);
+        }
+        .pr-time {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* GOAL */
+        .goal-card {
+            background: linear-gradient(135deg, #0e1520, #111a2a);
+            border-color: #1e2d4a;
+        }
+        .goal-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .goal-icon {
+            font-size: 40px;
+        }
+        .goal-title {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--text);
+        }
+        .goal-sub {
+            font-size: 12px;
+            color: var(--text2);
+            margin-top: 3px;
+        }
+        .goal-status {
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+        .two-btns {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-yes {
+            flex: 1;
+            padding: 13px;
+            background: var(--green);
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #000;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-no {
+            flex: 1;
+            padding: 13px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text2);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .btn-yes:active,
+        .btn-no:active {
+            transform: scale(0.96);
+        }
+
+        /* WORD CARD */
+        .word-card {
+            background: linear-gradient(135deg, #0e1a10, #101e12);
+            border-color: #1e3a22;
+        }
+        .word-en {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--green);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .word-ar {
+            font-size: 16px;
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .word-ex {
+            font-size: 11px;
+            color: var(--text2);
+            line-height: 1.6;
+            font-style: italic;
+        }
+        .word-ex-ar {
+            font-size: 11px;
+            color: var(--text2);
+            line-height: 1.6;
+        }
+        .word-nav {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .wbtn {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .wbtn:active {
+            transform: scale(0.95);
+        }
+        .wbtn.primary {
+            background: var(--green);
+            color: #000;
+            border-color: var(--green);
+        }
+        .speak-btn {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        .speak-btn:active {
+            transform: scale(0.9);
+        }
+        .word-header-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        /* PROGRESS */
+        .streak-hero {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 6px 0 10px;
+        }
+        .streak-num {
+            font-size: 66px;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 30px rgba(240, 192, 64, 0.3);
+        }
+        .streak-right {
+            flex: 1;
+        }
+        .streak-label {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--text);
+        }
+        .streak-sub {
+            font-size: 12px;
+            color: var(--text2);
+            margin-top: 4px;
+        }
+        .streak-best {
+            font-size: 13px;
+            color: var(--gold);
+            margin-top: 6px;
+            font-weight: 700;
+        }
+        .week-row {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 14px;
+        }
+        .wd-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .wd {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--bg3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .wd.done {
+            background: var(--green);
+            border-color: var(--green);
+        }
+        .wd.today {
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(240, 192, 64, 0.2);
+        }
+        .wd.missed {
+            background: var(--red);
+            border-color: var(--red);
+            opacity: 0.5;
+        }
+        .wd-lbl {
+            font-size: 9px;
+            color: var(--text2);
+            font-weight: 700;
+        }
+        .stats2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .sc {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            text-align: center;
+        }
+        .sc-num {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .sc-lbl {
+            font-size: 10px;
+            color: var(--text2);
+            font-weight: 700;
+        }
+
+        /* XP BAR */
+        .xp-card {
+            background: linear-gradient(135deg, #0f0a18, #180f28);
+            border-color: #2a1f40;
+        }
+        .xp-bar-outer {
+            background: var(--bg3);
+            border-radius: 10px;
+            height: 14px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .xp-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #7c5cfc, #a78bfa);
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        .xp-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--purple);
+        }
+
+        /* HEALTH */
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        input[type=range] {
+            flex: 1;
+            -webkit-appearance: none;
+            height: 5px;
+            background: var(--bg3);
+            border-radius: 4px;
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(240, 192, 64, 0.4);
+        }
+        .sv {
+            min-width: 32px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: var(--gold);
+        }
+        .emoji-row {
+            display: flex;
+            gap: 6px;
+        }
+        .eb {
+            flex: 1;
+            padding: 10px 4px;
+            background: var(--bg3);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .eb span {
+            display: block;
+            font-size: 10px;
+            color: var(--text2);
+            font-family: 'Cairo', sans-serif;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+        .eb.sel {
+            border-color: var(--gold);
+            background: rgba(240, 192, 64, 0.08);
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold2), var(--gold));
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #0a0c10;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.15s;
+            box-shadow: 0 4px 20px rgba(240, 192, 64, 0.25);
+        }
+        .save-btn:active {
+            transform: scale(0.97);
+        }
+        .form-lbl {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text2);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .fg {
+            margin-bottom: 16px;
+        }
+
+        /* SETTINGS */
+        .toggle {
+            width: 48px;
+            height: 26px;
+            background: var(--bg3);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        .toggle.on {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+            transition: all 0.3s;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+        .toggle.on::after {
+            right: 24px;
+        }
+        .sr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .sr:last-child {
+            border-bottom: none;
+        }
+        .sr-lbl {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .sr-sub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 2px;
+        }
+        input[type=time].ti {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 7px 10px;
+            width: 95px;
+            text-align: center;
+            outline: none;
+            direction: ltr;
+        }
+        input[type=time].ti:focus {
+            border-color: var(--gold);
+        }
+        select.sel-input {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            padding: 7px 10px;
+            outline: none;
+        }
+
+        /* INSTALL GUIDE */
+        .install-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .install-step:last-child {
+            border: none;
+        }
+        .is-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #000;
+            font-size: 13px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .is-text {
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .is-sub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 3px;
+        }
+
+        /* QUOTE */
+        .quote-card {
+            background: linear-gradient(135deg, #0f0a1a, #150f20);
+            border-color: #2a1f40;
+            text-align: center;
+            padding: 20px 16px;
+        }
+        .quote-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .quote-attr {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 8px;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: #080a0f;
+            border-top: 1px solid var(--border);
+            display: flex;
+            padding: 6px 0 10px;
+            z-index: 100;
+        }
+        .bnb {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px 4px;
+            transition: all 0.2s;
+        }
+        .bnb .bni {
+            font-size: 20px;
+        }
+        .bnb .bnl {
+            font-size: 10px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text2);
+        }
+        .bnb.active .bnl {
+            color: var(--gold);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--card2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            opacity: 0;
+            transition: all 0.25s;
+            z-index: 999;
+            white-space: nowrap;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* IBRAHIM ADEL COURSE */
+        .course-level {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .course-level:active {
+            transform: scale(0.98);
+        }
+        .course-level.done {
+            border-color: var(--green);
+            opacity: 0.7;
+        }
+        .course-num {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--gold);
+            min-width: 40px;
+        }
+        .course-info {
+            flex: 1;
+            margin: 0 12px;
+        }
+        .course-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .course-sub {
+            font-size: 10px;
+            color: var(--text2);
+        }
+        .course-badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--green);
+            background: rgba(46, 204, 135, 0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        /* FLASHCARD */
+        .flashcard {
+            background: linear-gradient(135deg, #0a1220, #0f1828);
+            border: 1px solid #1e2d4a;
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .flashcard:hover {
+            border-color: var(--blue);
+        }
+        .flashcard .fc-en {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .flashcard .fc-ar {
+            font-size: 18px;
+            color: var(--gold);
+            font-weight: 700;
+            display: none;
+        }
+        .flashcard.flipped .fc-en {
+            display: none;
+        }
+        .flashcard.flipped .fc-ar {
+            display: block;
+        }
+        .flashcard .fc-hint {
+            font-size: 11px;
+            color: var(--text2);
+            position: absolute;
+            bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-row">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div class="brand-name">نظام <span>السيد</span></div>
+            </div>
+            <div class="header-date" id="hDate">—</div>
+        </div>
+        <div class="nav">
+            <button class="nav-btn active" onclick="go('home',this)" id="ntab-home"><span class="ni">🏠</span>الرئيسية</button>
+            <button class="nav-btn" onclick="go('learn',this)" id="ntab-learn"><span class="ni">📚</span>تعلّم</button>
+            <button class="nav-btn" onclick="go('progress',this)" id="ntab-progress"><span class="ni">📈</span>تقدمي</button>
+            <button class="nav-btn" onclick="go('health',this)" id="ntab-health"><span class="ni">❤️</span>صحتي</button>
+            <button class="nav-btn" onclick="go('settings',this)" id="ntab-settings"><span class="ni">⚙️</span>إعدادات</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <div class="page active" id="page-home">
+        <div class="scroll-area">
+            <!-- Anti-Laziness Banner -->
+            <div class="anti-lazy-banner" id="lazyBanner">
+                <div class="alb-icon">🔥</div>
+                <div class="alb-text">
+                    <div class="alb-title" id="lazyTitle">النهارده يوم جديد</div>
+                    <div class="alb-sub" id="lazySub">كل دقيقة دلوقتي بتبني اللي هتبقاه بعد سنة</div>
+                </div>
+            </div>
+
+            <!-- Prayer Card -->
+            <div class="card" style="background:linear-gradient(135deg,#0f1008,#181a08);border-color:#2e2d10;">
+                <div class="card-label" style="color:#9a8a30;">🕌 الصلاة القادمة</div>
+                <div class="prayer-hero">
+                    <div class="prayer-hero-name" id="npName">جاري التحميل...</div>
+                    <div class="prayer-hero-time" id="npTime">——:——</div>
+                    <div class="prayer-hero-cd" id="npCD">⏱️ جاري الحساب</div>
+                </div>
+                <div class="pbar"><div class="pbar-fill" id="pbarFill" style="width:0%"></div></div>
+                <div class="prayers-row" id="prayersRow"></div>
+            </div>
+
+            <!-- Today's English Word (with speak) -->
+            <div class="card word-card" id="wordCard">
+                <div class="card-label" style="color:#2ea865;">📖 كلمة الإنجليزي النهارده</div>
+                <div class="word-header-row">
+                    <div style="flex:1;">
+                        <div class="word-en" id="wEn">—</div>
+                        <div class="word-ar" id="wAr">—</div>
+                    </div>
+                    <button class="speak-btn" id="speakWordBtn" onclick="speakWord()" title="استمع للنطق">🔊</button>
+                </div>
+                <div class="word-ex" id="wEx">—</div>
+                <div class="word-ex-ar" id="wExAr">—</div>
+                <div class="word-nav">
+                    <button class="wbtn" onclick="prevWord()">◀ السابقة</button>
+                    <button class="wbtn primary" onclick="markWordLearned()">✅ حفظتها</button>
+                    <button class="wbtn" onclick="nextWord()">التالية ▶</button>
+                </div>
+            </div>
+
+            <!-- Today Goal -->
+            <div class="card goal-card">
+                <div class="card-label" style="color:#4a7abf;">🎯 هدف النهارده</div>
+                <div class="goal-top">
+                    <div class="goal-icon">📚</div>
+                    <div>
+                        <div class="goal-title">تعلّم إنجليزي</div>
+                        <div class="goal-sub" id="learnRemTime">⏰ التذكير: <span style="color:var(--blue);">لم يُحدد</span></div>
+                        <div class="goal-status" id="learnStatus">📅 هل اتعلمت النهارده؟</div>
+                    </div>
+                </div>
+                <div class="two-btns">
+                    <button class="btn-yes" onclick="markLearn(true)">✅ آه اتعلمت</button>
+                    <button class="btn-no" onclick="markLearn(false)">❌ لأ النهارده لأ</button>
+                </div>
+            </div>
+
+            <!-- XP Card -->
+            <div class="card xp-card">
+                <div class="card-label" style="color:#a78bfa;">⭐ نقاط الخبرة (XP)</div>
+                <div class="xp-info"><span>المستوى <span id="xpLevel">1</span></span><span id="xpText">0 / 100</span></div>
+                <div class="xp-bar-outer"><div class="xp-bar-inner" id="xpBar" style="width:0%"></div></div>
+                <div style="font-size:11px;color:var(--text2);margin-top:6px;" id="xpMotivate">أكمل 100 نقطة عشان توصل للمستوى التاني 💪</div>
+            </div>
+
+            <!-- Quote -->
+            <div class="card quote-card">
+                <div class="quote-text" id="quoteText">"المهارة مش بتجيلك — انت بتروحلها كل يوم"</div>
+                <div class="quote-attr">— نظام السيد</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LEARN PAGE ==================== -->
+    <div class="page" id="page-learn">
+        <div class="scroll-area">
+            <div class="sh">📚 مسار التعلم</div>
+
+            <!-- Flashcard: 15 sentences -->
+            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                <div class="fc-en" id="fcEn">Loading...</div>
+                <div class="fc-ar" id="fcAr">...</div>
+                <div class="fc-hint">👆 اضغط على الكارت علشان تشوف الترجمة</div>
+            </div>
+            <div class="word-nav" style="margin-bottom:12px;">
+                <button class="wbtn" onclick="prevSentence()">◀ الجملة السابقة</button>
+                <button class="wbtn primary" onclick="speakSentence()">🔊 استمع</button>
+                <button class="wbtn" onclick="nextSentence()">الجملة التالية ▶</button>
+            </div>
+            <div style="text-align:center;font-size:12px;color:var(--text2);margin-bottom:16px;">
+                جملة <span id="sentIdx">1</span> من 15
+            </div>
+
+            <!-- Ibrahim Adel Course -->
+            <div class="sh" style="margin-top:20px;">🎓 كورس إبراهيم عادل - المبتدئين</div>
+            <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">مراحل كورس "تعلم الإنجليزية من الصفر" الشهير</div>
+            <div id="courseLevels">
+                <!-- dynamically filled -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PROGRESS PAGE ==================== -->
+    <div class="page" id="page-progress">
+        <div class="scroll-area">
+            <div class="card">
+                <div class="card-label">🔥 سلسلة التعلّم</div>
+                <div class="streak-hero">
+                    <div class="streak-num" id="streakNum">0</div>
+                    <div class="streak-right">
+                        <div class="streak-label">يوم متواصل</div>
+                        <div class="streak-sub">من التعلم المستمر</div>
+                        <div class="streak-best" id="streakBest">🏆 أفضل سلسلة: 0</div>
+                    </div>
+                </div>
+                <div class="week-row" id="weekRow"></div>
+            </div>
+
+            <div class="stats2">
+                <div class="sc">
+                    <div class="sc-num" id="totalWords" style="color:var(--green);">0</div>
+                    <div class="sc-lbl">كلمة متعلمة</div>
+                </div>
+                <div class="sc">
+                    <div class="sc-num" id="totalSentences" style="color:var(--blue);">0</div>
+                    <div class="sc-lbl">جملة متعلمة</div>
+                </div>
+                <div class="sc">
+                    <div class="sc-num" id="totalDays" style="color:var(--gold);">0</div>
+                    <div class="sc-lbl">يوم تعلّم</div>
+                </div>
+                <div class="sc">
+                    <div class="sc-num" id="totalXP" style="color:var(--purple);">0</div>
+                    <div class="sc-lbl">نقطة خبرة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HEALTH PAGE ==================== -->
+    <div class="page" id="page-health">
+        <div class="scroll-area">
+            <div class="sh">❤️ صحتي النهارده</div>
+            <div class="card">
+                <div class="card-label">😴 ساعات النوم</div>
+                <div class="slider-row">
+                    <span style="font-size:22px;">🛌</span>
+                    <input type="range" min="0" max="12" value="7" step="0.5" id="sleepSlider" oninput="updateSleepVal()">
+                    <span class="sv" id="sleepVal">7h</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">💧 أكواب المية</div>
+                <div class="slider-row">
+                    <span style="font-size:22px;">💧</span>
+                    <input type="range" min="0" max="15" value="6" step="1" id="waterSlider" oninput="updateWaterVal()">
+                    <span class="sv" id="waterVal">6</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">🧘 شعوري النهارده</div>
+                <div class="emoji-row" id="moodRow">
+                    <div class="eb" onclick="selectMood(this,'😄','ممتاز')">😄<span>ممتاز</span></div>
+                    <div class="eb" onclick="selectMood(this,'🙂','كويس')">🙂<span>كويس</span></div>
+                    <div class="eb" onclick="selectMood(this,'😐','عادي')">😐<span>عادي</span></div>
+                    <div class="eb" onclick="selectMood(this,'😕','تعبان')">😕<span>تعبان</span></div>
+                    <div class="eb" onclick="selectMood(this,'😞','سيء')">😞<span>سيء</span></div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveHealth()">💾 حفظ بيانات الصحة</button>
+            <div style="margin-top:16px;" id="healthHistory"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SETTINGS PAGE ==================== -->
+    <div class="page" id="page-settings">
+        <div class="scroll-area">
+            <div class="sh">⚙️ الإعدادات</div>
+            <div class="card">
+                <div class="sr">
+                    <div><div class="sr-lbl">⏰ ميعاد تذكير التعلم</div><div class="sr-sub">هيوصلك إشعار كل يوم</div></div>
+                    <input type="time" class="ti" id="reminderTime" value="20:00" onchange="saveReminder()">
+                </div>
+                <div class="sr">
+                    <div><div class="sr-lbl">🔔 إشعارات الصلاة</div><div class="sr-sub">تنبيه قبل كل صلاة</div></div>
+                    <div class="toggle on" id="prayerToggle" onclick="toggleSetting('prayer')"></div>
+                </div>
+                <div class="sr">
+                    <div><div class="sr-lbl">📖 نطق الكلمات</div><div class="sr-sub">تشغيل الصوت للكلمات والجمل</div></div>
+                    <div class="toggle on" id="speechToggle" onclick="toggleSetting('speech')"></div>
+                </div>
+                <div class="sr">
+                    <div><div class="sr-lbl">🌙 الوضع الليلي</div><div class="sr-sub">دايماً شغال</div></div>
+                    <div class="toggle on"></div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top:12px;">
+                <div class="card-label">📲 تثبيت التطبيق على الموبايل</div>
+                <div class="install-step">
+                    <div class="is-num">1</div>
+                    <div><div class="is-text">اضغط على زر "مشاركة" أو "⋮" في المتصفح</div><div class="is-sub">Safari أو Chrome على الآيفون والأندرويد</div></div>
+                </div>
+                <div class="install-step">
+                    <div class="is-num">2</div>
+                    <div><div class="is-text">اختر "إضافة إلى الشاشة الرئيسية"</div><div class="is-sub">Add to Home Screen</div></div>
+                </div>
+                <div class="install-step">
+                    <div class="is-num">3</div>
+                    <div><div class="is-text">اضغط "إضافة" وخلاص!</div><div class="is-sub">التطبيق هيظهر على شاشتك الرئيسية</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <button class="bnb active" id="bn-home" onclick="go('home')"><span class="bni">🏠</span><span class="bnl">الرئيسية</span></button>
+        <button class="bnb" id="bn-learn" onclick="go('learn')"><span class="bni">📚</span><span class="bnl">تعلّم</span></button>
+        <button class="bnb" id="bn-progress" onclick="go('progress')"><span class="bni">📈</span><span class="bnl">تقدمي</span></button>
+        <button class="bnb" id="bn-health" onclick="go('health')"><span class="bni">❤️</span><span class="bnl">صحتي</span></button>
+        <button class="bnb" id="bn-settings" onclick="go('settings')"><span class="bni">⚙️</span><span class="bnl">إعدادات</span></button>
+    </div>
+
+    <script>
+        // ============ DATA STORE ============
+        const LS = {
+            get(key, def) { try { const v = localStorage.getItem('ms_' + key); return v ? JSON.parse(v) :
+                    def; } catch (e) { return def; } },
+            set(key, val) { try { localStorage.setItem('ms_' + key, JSON.stringify(val)); } catch (e) {} }
+        };
+
+        // ============ 15 ENGLISH SENTENCES ============
+        const sentences = [
+            { en: "I want to learn English every day.", ar: "أنا عاوز أتعلم إنجليزي كل يوم." },
+            { en: "This is the best day to start.", ar: "النهارده أحسن يوم علشان تبدأ." },
+            { en: "Practice makes perfect.", ar: "التكرار يعلم الشطار." },
+            { en: "I can do it if I try.", ar: "أنا أقدر أعملها لو حاولت." },
+            { en: "Small steps lead to big results.", ar: "الخطوات الصغيرة بتوصل لنتايج كبيرة." },
+            { en: "Never give up on your dreams.", ar: "متستسلمش أبداً لأحلامك." },
+            { en: "She speaks English very well.", ar: "هي بتتكلم إنجليزي كويس جداً." },
+            { en: "Where is the nearest hospital?", ar: "فين أقرب مستشفى؟" },
+            { en: "I need a cup of coffee.", ar: "أنا محتاج فنجان قهوة." },
+            { en: "Time is more valuable than money.", ar: "الوقت أغلى من الفلوس." },
+            { en: "He goes to work every morning.", ar: "هو بيروح الشغل كل صبح." },
+            { en: "Reading books opens your mind.", ar: "قراية الكتب بتفتح العقل." },
+            { en: "What time does the train leave?", ar: "القطر بيمشي الساعة كام؟" },
+            { en: "I am proud of my progress.", ar: "أنا فخور بتقدمي." },
+            { en: "Tomorrow is a new opportunity.", ar: "بكرة فرصة جديدة." }
+        ];
+
+        const wordsData = [
+            { en: "Opportunity", ar: "فرصة", ex: "Every day is a new opportunity.", exAr: "كل يوم فرصة جديدة." },
+            { en: "Discipline", ar: "انضباط", ex: "Discipline beats motivation.", exAr: "الانضباط بيغلب الحماس." },
+            { en: "Consistent", ar: "متواصل / ثابت", ex: "Be consistent, not perfect.",
+            exAr: "خليك متواصل، مش مثالي." },
+            { en: "Courage", ar: "شجاعة", ex: "It takes courage to start.", exAr: "محتاج شجاعة علشان تبدأ." },
+            { en: "Resilient", ar: "صامد / مرن", ex: "Stay resilient through hard times.",
+                exAr: "فضل صامد في الأوقات الصعبة." },
+            { en: "Focus", ar: "تركيز", ex: "Focus on what matters.", exAr: "ركز على اللي يهم." },
+            { en: "Growth", ar: "نمو", ex: "Growth happens outside comfort.", exAr: "النمو بيحصل برة منطقة الراحة." },
+            { en: "Patience", ar: "صبر", ex: "Patience brings great results.", exAr: "الصبر بيجيب نتايج عظيمة." },
+            { en: "Confidence", ar: "ثقة", ex: "Confidence comes from practice.",
+            exAr: "الثقة بتيجي من التمرين." },
+            { en: "Ambition", ar: "طموح", ex: "Ambition drives success.", exAr: "الطموح بيسوق النجاح." }
+        ];
+
+        // ============ STATE ============
+        let currentWordIdx = LS.get('wordIdx', 0) % wordsData.length;
+        let currentSentIdx = LS.get('sentIdx', 0) % sentences.length;
+        let learnedWords = LS.get('learnedWords', []);
+        let learnedSentences = LS.get('learnedSentences', []);
+        let xp = LS.get('xp', 0);
+        let streakDays = LS.get('streakDays', 0);
+        let bestStreak = LS.get('bestStreak', 0);
+        let lastLearnDate = LS.get('lastLearnDate', '');
+        let weekData = LS.get('weekData', {});
+        let healthLog = LS.get('healthLog', []);
+        let todayLearnDone = LS.get('todayLearnDone', false);
+        let selectedMood = LS.get('mood', { emoji: '🙂', label: 'كويس' });
+        let prayerNotifs = LS.get('prayerNotifs', true);
+        let speechEnabled = LS.get('speechEnabled', true);
+        let reminderTime = LS.get('reminderTime', '20:00');
+
+        const today = new Date().toISOString().split('T')[0];
+
+        // ============ INIT ============
+        function initAll() {
+            document.getElementById('hDate').textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'short',
+                day: 'numeric', month: 'short', year: 'numeric' });
+            updatePrayerTimes();
+            setInterval(updatePrayerTimes, 30000);
+            renderWord();
+            renderSentence();
+            renderCourseLevels();
+            renderWeek();
+            updateXPUI();
+            updateStreakUI();
+            updateProgressStats();
+            updateLearnStatus();
+            document.getElementById('sleepSlider').value = LS.get('sleepHours', 7);
+            document.getElementById('waterSlider').value = LS.get('waterCups', 6);
+            updateSleepVal();
+            updateWaterVal();
+            document.getElementById('reminderTime').value = reminderTime;
+            if (!prayerNotifs) document.getElementById('prayerToggle').classList.remove('on');
+            if (!speechEnabled) document.getElementById('speechToggle').classList.remove('on');
+            selectMoodEl(selectedMood.emoji);
+            renderHealthHistory();
+            checkStreakToday();
+            randomQuote();
+            document.getElementById('lazyTitle').textContent = ['النهارده يوم جديد', 'متضيعش الفرصة',
+                'ابدأ دلوقتي', 'كل يوم خطوة', 'انت قدها 💪'
+            ][Math.floor(Math.random() * 5)];
+            document.getElementById('lazySub').textContent = [
+                'كل دقيقة دلوقتي بتبني اللي هتبقاه بعد سنة',
+                'الكسول بيضيع أيامه، والسيّد بيستغلها',
+                'النجاح مش بييجي بالصدفة — بييجي بالعزيمة',
+                'متستناش الظروف تبقى مثالية — ابدأ باللي معاك'
+            ][Math.floor(Math.random() * 4)];
+        }
+
+        function randomQuote() {
+            const quotes = [
+                { t: '"المهارة مش بتجيلك — انت بتروحلها كل يوم"', a: 'نظام السيد' },
+                { t: '"الانضباط هو الجسر بين أهدافك وإنجازاتك"', a: 'جيم رون' },
+                { t: '"متقولش ربنا مشغول — قول إنت مشغول بإيه"', a: 'حكمة' },
+                { t: '"كل عملاق بدأ بخطوة صغيرة"', a: 'مجهول' },
+                { t: '"الوقت اللي بتضيعه النهارده مش هيرجع بكرة"', a: 'نظام السيد' }
+            ];
+            const q = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = q.t;
+            document.querySelector('.quote-attr').textContent = '— ' + q.a;
+        }
+
+        // ============ PRAYER TIMES (Cairo approx) ============
+        function getPrayerTimes() {
+            const now = new Date();
+            const base = {
+                fajr: { h: 4, m: 30 },
+                sunrise: { h: 5, m: 50 },
+                dhuhr: { h: 11, m: 55 },
+                asr: { h: 15, m: 25 },
+                maghrib: { h: 18, m: 0 },
+                isha: { h: 19, m: 20 }
+            };
+            const prayers = [
+                { name: 'الفجر', time: base.fajr, icon: '🌅' },
+                { name: 'الشروق', time: base.sunrise, icon: '☀️' },
+                { name: 'الظهر', time: base.dhuhr, icon: '🌤️' },
+                { name: 'العصر', time: base.asr, icon: '🌇' },
+                { name: 'المغرب', time: base.maghrib, icon: '🌆' },
+                { name: 'العشاء', time: base.isha, icon: '🌙' }
+            ];
+            return prayers;
+        }
+
+        function updatePrayerTimes() {
+            const prayers = getPrayerTimes();
+            const now = new Date();
+            let nextPrayer = null;
+            let allPast = true;
+            for (let i = 0; i < prayers.length; i++) {
+                const pt = new Date(now);
+                pt.setHours(prayers[i].time.h, prayers[i].time.m, 0, 0);
+                if (pt > now) {
+                    nextPrayer = { ...prayers[i], date: pt };
+                    allPast = false;
+                    break;
+                }
+            }
+            if (allPast && prayers.length > 0) {
+                const pt = new Date(now);
+                pt.setDate(pt.getDate() + 1);
+                pt.setHours(prayers[0].time.h, prayers[0].time.m, 0, 0);
+                nextPrayer = { ...prayers[0], date: pt };
+            }
+            if (nextPrayer) {
+                document.getElementById('npName').textContent = nextPrayer.icon + ' ' + nextPrayer.name;
+                document.getElementById('npTime').textContent = formatTime(nextPrayer.date);
+                const diff = nextPrayer.date - now;
+                const h = Math.floor(diff / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                document.getElementById('npCD').textContent = '⏱️ متبقي ' + h + ' ساعة و ' + m + ' دقيقة';
+                const totalDay = 24 * 60 * 60 * 1000;
+                const elapsed = totalDay - diff;
+                const pct = Math.min(100, Math.max(0, (elapsed / totalDay) * 100));
+                document.getElementById('pbarFill').style.width = pct + '%';
+            }
+            const row = document.getElementById('prayersRow');
+            row.innerHTML = '';
+            prayers.forEach(p => {
+                const pt = new Date(now);
+                pt.setHours(p.time.h, p.time.m, 0, 0);
+                const past = pt < now;
+                const isNow = nextPrayer && nextPrayer.name === p.name;
+                row.innerHTML += `
+            <div class="pr-item ${isNow ? 'now' : ''} ${past && !isNow ? 'past' : ''}">
+              <div class="pr-name">${p.icon} ${p.name}</div>
+              <div class="pr-time">${formatTime(pt)}</div>
+            </div>`;
+            });
+        }
+
+        function formatTime(d) {
+            return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        }
+
+        // ============ WORDS ============
+        function renderWord() {
+            const w = wordsData[currentWordIdx];
+            document.getElementById('wEn').textContent = w.en;
+            document.getElementById('wAr').textContent = w.ar;
+            document.getElementById('wEx').textContent = '"' + w.ex + '"';
+            document.getElementById('wExAr').textContent = w.exAr;
+            document.getElementById('speakWordBtn').style.display = speechEnabled ? 'inline-flex' : 'none';
+        }
+
+        function nextWord() {
+            currentWordIdx = (currentWordIdx + 1) % wordsData.length;
+            LS.set('wordIdx', currentWordIdx);
+            renderWord();
+            showToast('➡️ الكلمة التالية');
+        }
+
+        function prevWord() {
+            currentWordIdx = (currentWordIdx - 1 + wordsData.length) % wordsData.length;
+            LS.set('wordIdx', currentWordIdx);
+            renderWord();
+            showToast('⬅️ الكلمة السابقة');
+        }
+
+        function markWordLearned() {
+            const w = wordsData[currentWordIdx];
+            if (!learnedWords.includes(w.en)) {
+                learnedWords.push(w.en);
+                LS.set('learnedWords', learnedWords);
+                addXP(15);
+                showToast('✅ حفظت: ' + w.en + ' (+15 XP)');
+                updateProgressStats();
+                if (!todayLearnDone) markLearn(true);
+            } else {
+                showToast('📌 الكلمة دي اتحفظت قبل كده');
+            }
+        }
+
+        function speakWord() {
+            if (!speechEnabled) return;
+            const w = wordsData[currentWordIdx];
+            speakText(w.en);
+        }
+
+        // ============ SENTENCES ============
+        function renderSentence() {
+            const s = sentences[currentSentIdx];
+            document.getElementById('fcEn').textContent = s.en;
+            document.getElementById('fcAr').textContent = s.ar;
+            document.getElementById('sentIdx').textContent = (currentSentIdx + 1);
+            document.getElementById('flashcard').classList.remove('flipped');
+        }
+
+        function nextSentence() {
+            currentSentIdx = (currentSentIdx + 1) % sentences.length;
+            LS.set('sentIdx', currentSentIdx);
+            renderSentence();
+            showToast('➡️ الجملة التالية');
+        }
+
+        function prevSentence() {
+            currentSentIdx = (currentSentIdx - 1 + sentences.length) % sentences.length;
+            LS.set('sentIdx', currentSentIdx);
+            renderSentence();
+            showToast('⬅️ الجملة السابقة');
+        }
+
+        function flipCard() {
+            const fc = document.getElementById('flashcard');
+            fc.classList.toggle('flipped');
+            if (fc.classList.contains('flipped')) {
+                const s = sentences[currentSentIdx];
+                if (!learnedSentences.includes(s.en)) {
+                    learnedSentences.push(s.en);
+                    LS.set('learnedSentences', learnedSentences);
+                    addXP(10);
+                    updateProgressStats();
+                    showToast('🎉 جملة جديدة اتعلمتها! +10 XP');
+                }
+            }
+        }
+
+        function speakSentence() {
+            if (!speechEnabled) return;
+            const s = sentences[currentSentIdx];
+            speakText(s.en);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            u.pitch = 1.0;
+            window.speechSynthesis.speak(u);
+        }
+
+        // ============ IBRAHIM ADEL COURSE ============
+        function renderCourseLevels() {
+            const levels = [
+                { name: 'الحروف والنطق', sub: 'Letters & Pronunciation', icon: '🔤' },
+                { name: 'الضمائر والأساسيات', sub: 'Pronouns & Basics', icon: '👤' },
+                { name: 'الأفعال الأساسية', sub: 'Basic Verbs', icon: '🏃' },
+                { name: 'تكوين الجمل البسيطة', sub: 'Simple Sentences', icon: '📝' },
+                { name: 'الأزمنة - المضارع', sub: 'Present Tense', icon: '⏰' },
+                { name: 'الأزمنة - الماضي', sub: 'Past Tense', icon: '⏮️' },
+                { name: 'المفردات اليومية', sub: 'Daily Vocabulary', icon: '📋' },
+                { name: 'المحادثات الأساسية', sub: 'Basic Conversations', icon: '💬' },
+                { name: 'الاستماع والفهم', sub: 'Listening Practice', icon: '🎧' },
+                { name: 'مراجعة شاملة', sub: 'Final Review', icon: '🏆' }
+            ];
+            const container = document.getElementById('courseLevels');
+            container.innerHTML = '';
+            levels.forEach((l, i) => {
+                const done = LS.get('course_' + i, false);
+                container.innerHTML += `
+            <div class="course-level ${done ? 'done' : ''}" onclick="toggleCourseLevel(${i})">
+              <div class="course-num">${l.icon}</div>
+              <div class="course-info">
+                <div class="course-title">${i+1}. ${l.name}</div>
+                <div class="course-sub">${l.sub}</div>
+              </div>
+              <div class="course-badge">${done ? '✅ مكتمل' : '⏳ جاري'}</div>
+            </div>`;
+            });
+        }
+
+        function toggleCourseLevel(i) {
+            const current = LS.get('course_' + i, false);
+            LS.set('course_' + i, !current);
+            if (!current) {
+                addXP(25);
+                showToast('🎓 أحسنت! مرحلة مكتملة +25 XP');
+            }
+            renderCourseLevels();
+            updateProgressStats();
+        }
+
+        // ============ XP SYSTEM ============
+        function addXP(amount) {
+            xp += amount;
+            LS.set('xp', xp);
+            updateXPUI();
+            updateProgressStats();
+        }
+
+        function updateXPUI() {
+            const level = Math.floor(xp / 100) + 1;
+            const xpInLevel = xp % 100;
+            const pct = (xpInLevel / 100) * 100;
+            document.getElementById('xpLevel').textContent = level;
+            document.getElementById('xpText').textContent = xpInLevel + ' / 100';
+            document.getElementById('xpBar').style.width = pct + '%';
+            document.getElementById('xpMotivate').textContent = xpInLevel >= 90 ?
+                'قربت توصل للمستوى الجاي! 🚀' :
+                'أكمل ' + (100 - xpInLevel) + ' نقطة عشان توصل للمستوى التاني 💪';
+        }
+
+        // ============ STREAK ============
+        function checkStreakToday() {
+            if (lastLearnDate === today) return;
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yestStr = yesterday.toISOString().split('T')[0];
+            if (lastLearnDate === yestStr) {
+                streakDays++;
+            } else if (lastLearnDate !== today) {
+                streakDays = todayLearnDone ? 1 : 0;
+            }
+            if (streakDays > bestStreak) bestStreak = streakDays;
+            LS.set('streakDays', streakDays);
+            LS.set('bestStreak', bestStreak);
+            updateStreakUI();
+        }
+
+        function updateStreakUI() {
+            document.getElementById('streakNum').textContent = streakDays;
+            document.getElementById('streakBest').textContent = '🏆 أفضل سلسلة: ' + bestStreak;
+        }
+
+        function markLearn(done) {
+            if (done) {
+                todayLearnDone = true;
+                lastLearnDate = today;
+                LS.set('todayLearnDone', true);
+                LS.set('lastLearnDate', today);
+                checkStreakToday();
+                updateLearnStatus();
+                addXP(20);
+                showToast('🎉 يا بطل! النهارده اتعلمت +20 XP');
+            } else {
+                todayLearnDone = false;
+                LS.set('todayLearnDone', false);
+                updateLearnStatus();
+                showToast('😔 معلش، بكرة يوم جديد');
+            }
+            updateWeekData(done);
+            renderWeek();
+            updateProgressStats();
+        }
+
+        function updateLearnStatus() {
+            const el = document.getElementById('learnStatus');
+            if (todayLearnDone) {
+                el.innerHTML = '✅ النهارده اتعلمت — <span style="color:var(--green);">عاش يا سيد!</span>';
+            } else {
+                el.innerHTML = '📅 هل اتعلمت النهارده؟';
+            }
+            document.getElementById('learnRemTime').innerHTML = '⏰ التذكير: <span style="color:var(--blue);">' + (
+                reminderTime || 'لم يُحدد') + '</span>';
+        }
+
+        function updateWeekData(done) {
+            const dayNames = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+            const d = new Date();
+            const key = today;
+            if (done) weekData[key] = 'done';
+            else if (!weekData[key]) weekData[key] = 'missed';
+            LS.set('weekData', weekData);
+        }
+
+        function renderWeek() {
+            const row = document.getElementById('weekRow');
+            row.innerHTML = '';
+            const dayNames = ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'];
+            const dayKeys = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+            const todayDay = new Date().getDay();
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const key = d.toISOString().split('T')[0];
+                const status = weekData[key] || '';
+                const isToday = i === 0;
+                let cls = '';
+                if (status === 'done') cls = 'done';
+                if (status === 'missed') cls = 'missed';
+                if (isToday && !status) cls = 'today';
+                if (isToday && status === 'done') cls = 'done today';
+                row.innerHTML += `
+            <div class="wd-wrap">
+              <div class="wd ${cls}">${status==='done' ? '✅' : status==='missed' ? '❌' : '·'}</div>
+              <div class="wd-lbl">${dayNames[d.getDay()]}</div>
+            </div>`;
+            }
+        }
+
+        function updateProgressStats() {
+            document.getElementById('totalWords').textContent = learnedWords.length;
+            document.getElementById('totalSentences').textContent = learnedSentences.length;
+            document.getElementById('totalDays').textContent = streakDays;
+            document.getElementById('totalXP').textContent = xp;
+        }
+
+        // ============ HEALTH ============
+        function updateSleepVal() {
+            const v = document.getElementById('sleepSlider').value;
+            document.getElementById('sleepVal').textContent = v + 'h';
+        }
+
+        function updateWaterVal() {
+            const v = document.getElementById('waterSlider').value;
+            document.getElementById('waterVal').textContent = v;
+        }
+
+        function selectMood(el, emoji, label) {
+            selectedMood = { emoji, label };
+            LS.set('mood', selectedMood);
+            selectMoodEl(emoji);
+        }
+
+        function selectMoodEl(emoji) {
+            document.querySelectorAll('#moodRow .eb').forEach(e => {
+                e.classList.toggle('sel', e.textContent.startsWith(emoji));
+            });
+        }
+
+        function saveHealth() {
+            const entry = {
+                date: today,
+                sleep: parseFloat(document.getElementById('sleepSlider').value),
+                water: parseInt(document.getElementById('waterSlider').value),
+                mood: selectedMood
+            };
+            LS.set('sleepHours', entry.sleep);
+            LS.set('waterCups', entry.water);
+            healthLog = LS.get('healthLog', []);
+            const existing = healthLog.findIndex(h => h.date === today);
+            if (existing >= 0) healthLog[existing] = entry;
+            else healthLog.push(entry);
+            if (healthLog.length > 30) healthLog = healthLog.slice(-30);
+            LS.set('healthLog', healthLog);
+            renderHealthHistory();
+            showToast('💾 تم حفظ بيانات الصحة');
+            addXP(5);
+        }
+
+        function renderHealthHistory() {
+            healthLog = LS.get('healthLog', []);
+            const container = document.getElementById('healthHistory');
+            if (healthLog.length === 0) {
+                container.innerHTML = '<div style="color:var(--text2);font-size:12px;">لا يوجد سجل صحي بعد</div>';
+                return;
+            }
+            container.innerHTML = '<div class="card-label" style="margin-top:12px;">📋 آخر سجل صحي</div>';
+            healthLog.slice().reverse().slice(0, 7).forEach(h => {
+                container.innerHTML += `
+            <div class="health-hist-item" style="padding:8px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;">
+              <span style="font-size:12px;">${h.date}</span>
+              <span>🛌 ${h.sleep}h 💧 ${h.water} ${h.mood.emoji} ${h.mood.label}</span>
+            </div>`;
+            });
+        }
+
+        // ============ SETTINGS ============
+        function toggleSetting(type) {
+            if (type === 'prayer') {
+                prayerNotifs = !prayerNotifs;
+                LS.set('prayerNotifs', prayerNotifs);
+                document.getElementById('prayerToggle').classList.toggle('on', prayerNotifs);
+                showToast(prayerNotifs ? '🔔 إشعارات الصلاة شغالة' : '🔕 إشعارات الصلاة مقفولة');
+            } else if (type === 'speech') {
+                speechEnabled = !speechEnabled;
+                LS.set('speechEnabled', speechEnabled);
+                document.getElementById('speechToggle').classList.toggle('on', speechEnabled);
+                document.getElementById('speakWordBtn').style.display = speechEnabled ? 'inline-flex' : 'none';
+                showToast(speechEnabled ? '🔊 النطق شغال' : '🔇 النطق مقفول');
+            }
+        }
+
+        function saveReminder() {
+            reminderTime = document.getElementById('reminderTime').value;
+            LS.set('reminderTime', reminderTime);
+            updateLearnStatus();
+            showToast('⏰ تم حفظ ميعاد التذكير: ' + reminderTime);
+        }
+
+        // ============ NAVIGATION ============
+        function go(page, navBtn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.bnb').forEach(b => b.classList.remove('active'));
+            if (navBtn) navBtn.classList.add('active');
+            const bn = document.getElementById('bn-' + page);
+            if (bn) bn.classList.add('active');
+            const nt = document.getElementById('ntab-' + page);
+            if (nt && !navBtn) nt.classList.add('active');
+            if (page === 'progress') {
+                updateProgressStats();
+                updateStreakUI();
+                renderWeek();
+            }
+            if (page === 'health') renderHealthHistory();
+            if (page === 'learn') {
+                renderSentence();
+                renderCourseLevels();
+            }
+        }
+
+        // ============ TOAST ============
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timeout);
+            t._timeout = setTimeout(() => t.classList.remove('show'), 2000);
+        }
+
+        // ============ INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            initAll();
+            // Restore learned counts
+            updateProgressStats();
+            updateXPUI();
+            updateStreakUI();
+            updateLearnStatus();
+            renderWeek();
+            if (todayLearnDone) checkStreakToday();
+        });
+
+        // Service worker registration for PWA
+        if ('serviceWorker' in navigator) {
+            // Minimal service worker for offline caching
+            if (!navigator.serviceWorker.controller) {
+                // App works without SW; full caching can be added
+            }
+        }
+    </script>
+</body>
+</html>
